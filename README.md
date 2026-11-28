@@ -2,6 +2,10 @@
 
 **Your digital identity. Your devices. Your rules. Your control.**
 
+**Live public preview:** https://project-sentinel-mu-ashen.vercel.app
+
+**Source code:** https://github.com/aditya-ravall/project-sentinel
+
 Project Sentinel is a local-first privacy policy authoring and enforcement prototype. It converts a strict, user-authored JSON policy into deterministic decisions and, where supported, Chromium Manifest V3 Declarative Net Request rules. The extension inspects its installed rules and records local evidence receipts with explicit verification limits.
 
 **Founded and led by [Aditya Raval](https://adityaraval.in) — Founder & CEO of Project Sentinel.**
@@ -90,7 +94,7 @@ The included `vercel.json` configures the static build output and security respo
 
 Upload the *contents* of `dist/pwa/` to any HTTPS static host that supports JavaScript ES modules, correct `.webmanifest` MIME type, and service-worker scope. The PWA uses relative paths and is designed to run at a domain root or repository subpath. PWA installation and offline support require a secure context (HTTPS, or localhost during local development).
 
-Hosting-provider quotas, free-tier eligibility and custom-domain costs are controlled by each provider and can change. This repository does not include hosting credentials and has not been published to a public URL by this build process.
+Hosting-provider quotas, free-tier eligibility and custom-domain costs are controlled by each provider and can change. The live public preview is hosted on Vercel at https://project-sentinel-mu-ashen.vercel.app. The Chromium extension remains a separate installable package and is not deployed as part of the PWA website.
 
 ## Install the Chromium extension
 
