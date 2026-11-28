@@ -1,0 +1,43 @@
+name: Sentinel CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Verify syntax and types
+        run: npm run lint
+      - name: Run test suite
+        run: npm test
+      - name: Upload release outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-release-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            dist/pwa/
+            dist/chromium-extension/
+            dist/*.zip
+            dist/RELEASE-MANIFEST.json
+          if-no-files-found: error

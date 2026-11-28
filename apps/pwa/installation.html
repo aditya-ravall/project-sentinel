@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+  <title>Sentinel — Installation guide</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/installation.css" />
+</head>
+<body>
+<main>
+  <div class="eyebrow">PROJECT SENTINEL · CHROMIUM MV3</div>
+  <h1>Install the enforcement adapter.</h1>
+  <p>The standalone PWA can author, simulate and export policies. Browser-wide network rules require the separate Chromium extension.</p>
+  <section class="card">
+    <h2>1. Build the release files</h2>
+    <p>From the project root, run:</p>
+    <p><code>npm run build</code></p>
+    <p class="fine">The unpacked extension is generated at <code>dist/chromium-extension/</code>. The zip file is a portable copy of that folder.</p>
+  </section>
+  <section class="card">
+    <h2>2. Load the unpacked extension</h2>
+    <div class="step"><span class="num">1</span><p>Open <code>chrome://extensions</code> in Chrome or a compatible Chromium browser.</p></div>
+    <div class="step"><span class="num">2</span><p>Enable <strong>Developer mode</strong>.</p></div>
+    <div class="step"><span class="num">3</span><p>Select <strong>Load unpacked</strong> and choose the project's <code>dist/chromium-extension</code> directory.</p></div>
+    <div class="step"><span class="num">4</span><p>Open the Sentinel extension's options page from its toolbar menu.</p></div>
+  </section>
+  <section class="card">
+    <h2>3. Deploy a policy</h2>
+    <div class="step"><span class="num">1</span><p>In the PWA, open <strong>Privacy Constitution</strong>, validate your policy and export the JSON file.</p></div>
+    <div class="step"><span class="num">2</span><p>In the extension dashboard, choose the exported JSON file and validate the preview.</p></div>
+    <div class="step"><span class="num">3</span><p>Review the matched domains and the unsupported-action notice, then explicitly approve deployment.</p></div>
+    <div class="step"><span class="num">4</span><p>Confirm that the extension reports the rules as <strong>Installed</strong>. This confirms browser rule-store presence; it is not per-request telemetry.</p></div>
+  </section>
+  <section class="card">
+    <h2>Permissions and limitations</h2>
+    <p>The extension uses <code>storage</code> and <code>declarativeNetRequest</code>. It does not request broad host permissions, cookies, browsing history or per-request feedback. The initial adapter supports user-defined network domain block/allow rules only. Firefox, tracking-parameter cleanup, cookies and operating-system enforcement are not implemented.</p>
+    <p class="fine">The browser may show an install-time warning for declarative network rule management. Review the manifest and source before loading any unpacked extension.</p>
+  </section>
+  <a class="button" href="./index.html">← Return to Sentinel</a>
+  <p class="fine">Founded and led by <a href="./founder.html">Aditya Raval</a> · <a href="https://adityaraval.in" target="_blank" rel="noopener noreferrer">adityaraval.in ↗</a></p>
+</main>
+</body>
+</html>

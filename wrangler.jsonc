@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "project-sentinel",
+  "pages_build_output_dir": "./dist/pwa",
+  "compatibility_date": "2026-11-29",
+  "send_metrics": false
+}

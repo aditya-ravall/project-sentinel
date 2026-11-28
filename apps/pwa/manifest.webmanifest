@@ -1,0 +1,13 @@
+{
+  "name": "Project Sentinel — Privacy Runtime",
+  "short_name": "Sentinel",
+  "description": "A local-first privacy policy authoring and simulation runtime.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090c13",
+  "theme_color": "#090c13",
+  "icons": [
+    { "src": "./assets/sentinel.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "product": "PROJECT SENTINEL",
+  "version": "0.1.4",
+  "founder": "Aditya Raval",
+  "title": "Founder & CEO",
+  "official_website": "https://adityaraval.in",
+  "portrait_assets": [
+    {
+      "path": "apps/pwa/assets/aditya-raval.jpg",
+      "bytes": 88147
+    },
+    {
+      "path": "apps/extension-chromium/assets/aditya-raval.jpg",
+      "bytes": 88147
+    }
+  ],
+  "pwa_offline_cached_portrait": "./assets/aditya-raval.jpg",
+  "verification": {
+    "automated_tests": "51 passed, 0 failed",
+    "javascript_syntax": "19/19 passed",
+    "typescript_strict": "passed",
+    "http_portrait_delivery": "passed; image/jpeg",
+    "build_artifacts": "PWA and Chromium extension ZIPs validated",
+    "live_chromium_e2e": "not completed in managed browser environment",
+    "independent_security_audit": "not performed",
+    "public_hosting_deployment": "not performed"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Project Sentinel — Privacy Runtime",
+  "version": "0.1.4",
+  "description": "A user-controlled privacy policy runtime for supported Chromium network rules.",
+  "minimum_chrome_version": "101",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Project Sentinel",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}

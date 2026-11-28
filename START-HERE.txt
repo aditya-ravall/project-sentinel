@@ -1,0 +1,35 @@
+PROJECT SENTINEL 0.1.4 — START HERE
+Founder & CEO: Aditya Raval | https://adityaraval.in
+
+WINDOWS
+1. Extract this ZIP. package.json and package-lock.json are at the extracted folder's root.
+2. Double-click launch-sentinel.cmd.
+3. On first launch, npm installs the pinned TypeScript build tool (internet required).
+4. Keep the terminal open and open http://localhost:4173 in Chrome, Edge or Brave.
+5. Open FOUNDER → Aditya Raval in the left navigation to see the founder profile and portrait.
+
+POWERSHELL ALTERNATIVE
+Open PowerShell in the extracted folder (the one containing package.json), then run:
+  npm ci
+  npm run dev
+
+BUILD CHECKS
+  npm run lint
+  npm test
+  npm run build
+
+CHROMIUM EXTENSION
+1. Run npm run build (or launch Sentinel once).
+2. Open chrome://extensions or brave://extensions.
+3. Enable Developer mode → Load unpacked.
+4. Select dist/chromium-extension.
+5. Open its options/dashboard, import a policy JSON exported from the PWA, review the preview and explicitly approve deployment.
+
+PUBLIC WEBSITE
+The PWA is a static site. Deploy the contents of dist/pwa/ to an HTTPS static host.
+The dedicated FOUNDER → Aditya Raval section includes the supplied portrait and a direct link to https://adityaraval.in.
+
+IMPORTANT LIMITS
+This release is a public-preview software project, not a production-certified security product.
+The extension targets compatible Chromium browsers and only enforces supported network-domain rules.
+Firefox and OS-wide enforcement are not implemented. A successful local build is not a substitute for live browser E2E testing or an independent security audit.

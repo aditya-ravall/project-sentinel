@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="author" content="Aditya Raval" />
+  <title>Sentinel — Chromium Enforcement</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="brand"><span class="shield">S</span><div><strong>PROJECT SENTINEL</strong><small>CHROMIUM ENFORCEMENT ADAPTER · 0.1.4</small></div></div>
+      <span class="runtime"><i></i> EXTENSION CONTROL PLANE</span>
+    </header>
+    <section class="hero"><div class="eyebrow">MANIFEST V3 · DECLARATIVE NET REQUEST</div><h1>Browser policy deployment</h1><p>Import a validated SPL 1.0 policy, review the generated actions, approve deployment and inspect the browser's installed dynamic rules.</p></section>
+    <section class="status-grid">
+      <article class="card status-card"><span class="eyebrow">DEPLOYMENT STATE</span><strong id="deploy-state">CHECKING…</strong><small id="deploy-detail">Querying browser rule store</small></article>
+      <article class="card status-card"><span class="eyebrow">MANAGED DYNAMIC RULES</span><strong id="installed-count">—</strong><small>Rules in Sentinel's reserved ID range</small></article>
+      <article class="card status-card"><span class="eyebrow">BROWSER</span><strong id="browser-version">—</strong><small>Chromium runtime version</small></article>
+    </section>
+    <div id="alert" class="alert" role="status" aria-live="polite" hidden></div>
+    <section class="grid">
+      <article class="card editor-card">
+        <div class="card-heading"><div><div class="eyebrow">01 / POLICY INPUT</div><h2>Import SPL policy</h2></div><div class="heading-actions"><button id="sample" class="button secondary">Load sample</button><label class="button secondary file-button">Choose JSON<input type="file" id="policy-file" accept=".json,application/json" /></label></div></div>
+        <textarea id="policy-source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Sentinel SPL policy JSON"></textarea>
+        <div class="editor-bottom"><span>Strict JSON · maximum 512 KiB · no executable content</span><button id="validate" class="button secondary">Validate & preview</button></div>
+        <div id="validation" class="validation"><span class="muted">Load or paste an SPL policy, then validate it to inspect the compiled rules.</span></div>
+      </article>
+      <aside class="side-stack">
+        <article class="card actions-card"><div class="eyebrow">02 / DEPLOYMENT ACTIONS</div><h2>Apply with approval</h2><p>The extension checks every exact-domain regex, then updates only Sentinel-owned rules using Chromium's atomic dynamic-rules API.</p><button id="apply" class="button primary full" disabled>Approve & deploy policy <span>→</span></button><button id="disable" class="button danger full">Disable Sentinel rules</button><button id="rollback" class="button secondary full">Restore previous rule set</button><button id="refresh" class="button secondary full">Refresh browser status ↻</button><div class="small-note">This extension requests only <code>storage</code> and <code>declarativeNetRequest</code>. It does not request broad host access, history, cookies or request-feedback permissions.</div></article>
+        <article class="card facts-card"><div class="eyebrow">03 / VERIFICATION MODEL</div><h2>What can be verified?</h2><div class="fact"><span class="fact-dot good"></span><div><strong>Installed</strong><small>Expected rule IDs exist in the dynamic rule store.</small></div></div><div class="fact"><span class="fact-dot warn"></span><div><strong>Runtime request match</strong><small>Not observed in this release. Feedback permission is not enabled.</small></div></div><div class="fact"><span class="fact-dot muted-dot"></span><div><strong>Remote server behavior</strong><small>Cannot be proven by this browser adapter.</small></div></div></article>
+      </aside>
+    </section>
+    <section class="card ledger-card"><div class="card-heading"><div><div class="eyebrow">04 / EXTENSION EVIDENCE</div><h2>Recent deployment receipts</h2></div><div class="heading-actions"><button id="verify-ledger" class="button secondary">Verify chain</button><button id="export-ledger" class="button secondary">Export JSON ↓</button></div></div><div id="evidence-status" class="muted evidence-status">No extension evidence loaded.</div><div id="events" class="events-empty">Deployment and failure events are recorded locally in extension storage.</div></section>
+    <footer><span>PROJECT SENTINEL · USER-CONTROLLED PRIVACY INFRASTRUCTURE</span><span>FOUNDER <a href="founder.html">ADITYA RAVAL</a> <span>·</span> <a href="https://adityaraval.in" target="_blank" rel="noopener noreferrer">WEBSITE ↗</a></span></footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
