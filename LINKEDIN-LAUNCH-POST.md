@@ -15,6 +15,7 @@ Building Sentinel has been a valuable exercise in bringing together TypeScript, 
 
 **Founded and led by Aditya Raval**
 
+Live demo: https://project-sentinel-mu-ashen.vercel.app
 Project overview: https://www.adityaraval.in/project-sentinel.html
 Portfolio: https://adityaraval.in
 GitHub: https://github.com/aditya-ravall/project-sentinel
